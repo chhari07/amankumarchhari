@@ -590,3 +590,73 @@ footer { align-items: center; }
   .cs-dia { padding-top: 70px; }
   .dia-hint { display: block; }
 }
+
+/* ════ Light / black switch (16 Nov 2026) ════
+   html[data-theme] is set before paint by layout.tsx; button = components/theme-toggle.tsx.
+   Black mode keeps the SOLOX look inverted: cream ink on near-black, colour still only on hover. */
+.mb-theme { display: grid; place-items: center; width: 34px; height: 34px; margin-left: auto; border: 1px solid var(--line); border-radius: 99px;
+  background: transparent; color: inherit; cursor: pointer; transition: background .2s, color .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.mb-theme:hover { background: var(--cream); color: var(--bg); transform: rotate(-20deg); }
+.mb-theme + .mb-right { margin-left: 0; }
+.mb-theme .i-sun, html[data-theme="dark"] .mb-theme .i-moon { display: none; }
+html[data-theme="dark"] .mb-theme .i-sun { display: block; }
+.mb-brand .on-dark { display: none; }
+html[data-theme="dark"] .mb-brand .on-light, html[data-theme="dark"] .foot-brand .on-light { display: none; }
+html[data-theme="dark"] .mb-brand .on-dark, html[data-theme="dark"] .foot-brand .on-dark { display: inline-block; }
+@media screen and (max-width: 860px) {
+  .mb-theme { margin-left: auto; }
+  .mb-theme ~ .mb-burger { margin-left: 14px; }
+}
+
+html[data-theme="dark"] {
+  --bg: #0a0a0a; --bg-2: #161616; --cream: #f1efe6; --mute: #8f8f8a; --line: rgba(255, 255, 255, 0.14);
+  --cream-card: #151412; color-scheme: dark;
+}
+html[data-theme="dark"] ::selection { background: #facc15; color: #141414; }
+html[data-theme="dark"] .corner { background: rgba(10,10,10,.85); }
+html[data-theme="dark"] .hero.light { background: var(--bg); color: var(--cream); }
+html[data-theme="dark"] .hero.light .mute { color: var(--mute); }
+/* body copy that was hard-coded dark grey */
+html[data-theme="dark"] :is(.intro, .roles p, .cs-body p, .cs-body li, .page-intro, .guards p, .tool-cards p, .xp-item ul, .awards a > span:nth-child(2)) { color: #c9c7bf; }
+html[data-theme="dark"] .index:hover .row { color: #3d3d3b; }
+html[data-theme="dark"] .index .row:hover { color: var(--cream); }
+html[data-theme="dark"] .ill .f > * { fill: #2a2a28; }
+html[data-theme="dark"] .swatch.accent i { background: #1c1c1a; }
+
+/* menu bar */
+html[data-theme="dark"] .menubar:not(.dark) { background: rgba(10,10,10,.82); color: var(--cream); }
+html[data-theme="dark"] .mb-nav a { color: #9a9a95; }
+html[data-theme="dark"] .mb-nav a:hover, html[data-theme="dark"] .mb-nav a.on { color: var(--cream); }
+html[data-theme="dark"] .mb-resume { background: var(--cream); color: #0a0a0a; }
+.menubar.dark .mb-theme:hover { background: #fff; color: #0a0a0a; }
+
+/* outlines that were drawn in ink now use the cream ink */
+html[data-theme="dark"] :is(.sechead) { border-top-color: var(--cream); }
+html[data-theme="dark"] :is(.guards div, .awards a, .decisions div, .skills li) { border-color: rgba(241,239,230,.55); }
+html[data-theme="dark"] .tool-cards a:hover { border-color: var(--cream); }
+html[data-theme="dark"] .skills li:hover { background: var(--cream); color: #0a0a0a; }
+html[data-theme="dark"] .pill.dark { background: var(--cream); color: #0a0a0a; border-color: var(--cream); }
+html[data-theme="dark"] .pill.dark:hover { background: var(--c, #3b6bff); border-color: var(--c, #3b6bff); color: #0a0a0a; }
+html[data-theme="dark"] .pill:hover { color: #0a0a0a; }
+
+/* the dark blocks stay dark, lifted a step off the black page */
+html[data-theme="dark"] .ticker { background: #161616; border-block: 1px solid var(--line); }
+html[data-theme="dark"] .talk { background: #141414; border-top: 1px solid var(--line); }
+html[data-theme="dark"] .contact-page { background: #000; }
+html[data-theme="dark"] .cmd { background: #161616; box-shadow: inset 0 0 0 1px var(--line); }
+html[data-theme="dark"] .dock { background: rgba(28,28,26,.85); }
+html[data-theme="dark"] .dock .tip { background: var(--cream); color: #0a0a0a; }
+html[data-theme="dark"] .foot-links a:hover { color: var(--cream); }
+html[data-theme="dark"] .floater.phone img { filter: drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
+
+/* case-study diagrams */
+html[data-theme="dark"] .az rect { stroke: rgba(255,255,255,.22); }
+html[data-theme="dark"] .ae-l rect, html[data-theme="dark"] .an rect, html[data-theme="dark"] .ub rect { fill: var(--bg); }
+html[data-theme="dark"] .ae-l text { fill: #c9c7bf; }
+html[data-theme="dark"] .an-s, html[data-theme="dark"] .ub-s { fill: #a9a7a0; }
+html[data-theme="dark"] .an.k-ai > rect { fill: var(--cream); }
+html[data-theme="dark"] .an.k-ai .an-l, html[data-theme="dark"] .an.k-ai .an-s { fill: #0a0a0a; }
+html[data-theme="dark"] .an.k-ai .an-k { fill: #55554f; }
+html[data-theme="dark"] .an:hover > rect:first-child, html[data-theme="dark"] .ub:hover rect { fill: var(--accent); }
+html[data-theme="dark"] .dia-key .kk { background: var(--bg); }
+html[data-theme="dark"] .dia-key .kk.k-ai { background: var(--cream); }

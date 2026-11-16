@@ -14,7 +14,15 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${anton.variable} ${inter.variable}`}>
+    <html lang="en" className={`${anton.variable} ${inter.variable}`} suppressHydrationWarning>
+      <head>
+        {/* light / black theme before first paint: saved choice, else the system setting */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){var s=null;try{s=localStorage.getItem('solox-theme')}catch(e){}var d=s?s==='dark':matchMedia('(prefers-color-scheme: dark)').matches;document.documentElement.dataset.theme=d?'dark':'light'})()`,
+          }}
+        />
+      </head>
       <body>{children}</body>
     </html>
   );

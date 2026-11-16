@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { SoloxLogo } from "@/components/solox-logo";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/#work", label: "Work", match: "/work" },
@@ -33,7 +34,7 @@ export function MenuBar({ dark = false }: { dark?: boolean }) {
   return (
     <header className={`menubar ${dark ? "dark" : ""} ${open ? "open" : ""}`}>
       <Link href="/" className="mb-brand" aria-label="SOLOX, home">
-        <SoloxLogo dark={dark} />
+        {dark ? <SoloxLogo dark /> : <><SoloxLogo className="on-light" /><SoloxLogo dark className="on-dark" /></>}
       </Link>
       <nav className="mb-nav">
         {NAV.map((n) => (
@@ -42,6 +43,7 @@ export function MenuBar({ dark = false }: { dark?: boolean }) {
           </Link>
         ))}
       </nav>
+      <ThemeToggle />
       <div className="mb-right">
         <a className="mb-resume" href="/Aman_Kumar_Chhari_Resume_Design_Engineer.pdf" target="_blank">
           Resume ↓
