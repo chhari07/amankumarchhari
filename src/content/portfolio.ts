@@ -219,7 +219,7 @@ export const projects: Project[] = [
       },
       {
         "label": "GitHub",
-        "href": "https://github.com/chhari07/scancart-ai"
+        "href": "https://github.com/chhari07/scancart-ai-showcase"
       }
     ],
     "role": "Solo: extension, Android app, backend, agents",

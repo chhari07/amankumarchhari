@@ -405,7 +405,7 @@ export const projects: Project[] = [
     anatomy: { src: "/figures/scancart.html", title: "Scan bench: ScanCart's seven checks as probe heads feeding one Trust Score dial" },
     links: [
       { label: "Website", href: "https://scancart-ai.vercel.app" },
-      { label: "GitHub", href: "https://github.com/chhari07/scancart-ai" },
+      { label: "GitHub", href: "https://github.com/chhari07/scancart-ai-showcase" },
     ],
     problem:
       "Shoppers on Indian marketplaces can't easily tell a fake product or a paid review from a real one. ScanCart runs checks on a listing and gives one Trust Score with the reasons behind it.",
